@@ -1,0 +1,10 @@
+# fdcx-pool + payout.py on top of the FDCX node image (same libs; python3 for payout.py). Context: coins/fdcx/out/pool-ctx
+# with fdcx-pool (out/dist, sha256 in out/build-pool.log) and payout.py.
+# Build: docker build -f docker/Dockerfile.pool -t kobold/fdcx-pool:0.1.0 out/pool-ctx
+FROM kobold/fdcx:32.1.0-7c60184
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
+COPY fdcx-pool /usr/local/bin/fdcx-pool
+COPY payout.py /usr/local/lib/fdcx/payout.py
+USER fdcx
+ENTRYPOINT ["/usr/local/bin/fdcx-pool"]

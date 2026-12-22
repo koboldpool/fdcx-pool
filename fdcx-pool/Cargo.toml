@@ -1,0 +1,20 @@
+[package]
+name = "fdcx-pool"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Kobold Pool's FDCX mining pool: Bitcoin stratum v1 (ckpool style, as fdcxminer speaks it), FDCXHash share checks, Bitcoin getblocktemplate node link"
+
+[dependencies]
+serde_json = "1"
+
+[lib]
+name = "fdcxpool"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fdcx-pool"
+path = "src/main.rs"
+
+[profile.release]
+debug = false
